@@ -1,0 +1,28 @@
+# Machine-readable manifest for the github-pr-reviewer skill.
+# NOTE: SKILL.md is the source of truth for behavior and for the triggering
+# description the skill loader actually uses. This file is metadata only and is
+# kept in sync with SKILL.md's workflow and output format.
+name: github-pr-reviewer
+version: 1.0.0
+
+description: Review GitHub pull requests before merge and generate actionable feedback.
+
+inputs:
+  - github_pull_request      # PR URL or owner/repo#number (required)
+  - repository_context       # repo conventions/standards (auto-derived, not asked of the user)
+
+steps:
+  - Establish intent and scope
+  - Read changed files
+  - Identify risky modifications
+  - Check coding standards
+  - Generate review comments
+
+outputs:
+  - review_summary           # verdict + scope + 2-4 sentence assessment
+  - action_items             # prioritized: blocking / suggestions / nits, each anchored to file:line
+
+tags:
+  - github
+  - code-review
+  - engineering
