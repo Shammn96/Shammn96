@@ -16,22 +16,15 @@
   "last_updated": "2026-07-31",
   "decisions": [
     {
-      "repository": "awesome-mcp-server",
-      "full_name": null,
-      "category": "AI Agent",
-      "language": "Python",
-      "decision": "KEEP",
-      "reason": "Contains reusable agent workflows",
-      "review": "consistent-with-prior; verify category (list vs. implementation); attach full_name"
-    },
-    {
       "repository": "css-animation-library",
       "full_name": null,
       "category": "CSS",
       "language": "TypeScript",
+      "stars": null,
       "decision": "REJECT",
       "reason": "Outside AI workflow scope",
-      "review": "agreed; non-Python, non-agent — out of scope for this list"
+      "reviewed_in": "manual-entry",
+      "verification": "agreed; non-Python, non-agent — out of scope for this list"
     },
     {
       "repository": "langchain",
