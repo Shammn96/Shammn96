@@ -202,7 +202,9 @@
       "stars": 3139,
       "decision": "REJECT",
       "reason": "Platform/application (enterprise search + context layer), not a framework",
-      "reviewed_in": "batch-by-stars"
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify confirmed: Docker-Compose microservices (FastAPI/Next.js/Qdrant/Neo4j/Kafka); SDKs secondary"
     },
     {
       "repository": "TradingAgents-astock",
@@ -227,12 +229,14 @@
     {
       "repository": "comfyui_LLM_party",
       "full_name": "heshengtao/comfyui_LLM_party",
-      "category": "Agent Framework (ComfyUI)",
+      "category": "Plugin (ComfyUI)",
       "language": "Python",
       "stars": 2319,
-      "decision": "KEEP",
-      "reason": "LLM agent framework with MCP; niche (ComfyUI-bound)",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "ComfyUI custom-nodes pack; cannot run outside ComfyUI and not meant to be depended on",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: installed into ComfyUI custom_nodes; exposes MCP but as ComfyUI nodes"
     },
     {
       "repository": "NagaAgent",
@@ -307,12 +311,14 @@
     {
       "repository": "pilotfish",
       "full_name": "Nanako0129/pilotfish",
-      "category": "Orchestration",
+      "category": "Config / Tool",
       "language": "Python",
       "stars": 548,
-      "decision": "KEEP",
-      "reason": "Multi-model orchestration layer for Claude Code; thin but in-scope",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Pure Claude Code config ('three config files, no runtime code'); nothing importable",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: user-level config written to ~/.claude/, no library API"
     },
     {
       "repository": "sutando",
@@ -327,12 +333,14 @@
     {
       "repository": "stash",
       "full_name": "Fergana-Labs/stash",
-      "category": "Agent Memory / Infra",
+      "category": "Application",
       "language": "Python",
       "stars": 286,
-      "decision": "KEEP",
-      "reason": "Shared-memory infrastructure for coding agents",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Deployable knowledge-management platform; MCP/API/CLI are integration surfaces, not a reusable component",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: CLI install + Docker Compose + browser auth; product, not a library"
     },
     {
       "repository": "home-generative-agent",
@@ -347,12 +355,14 @@
     {
       "repository": "wavefront",
       "full_name": "rootflo/wavefront",
-      "category": "AI Middleware",
+      "category": "Platform",
       "language": "Python",
       "stars": 200,
-      "decision": "KEEP",
-      "reason": "Agent middleware/framework with MCP and observability",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Deployable enterprise platform (PostgreSQL/MongoDB/Redis/Grafana/Prometheus + web UI); the reusable piece is the bundled flo-ai library, not this repo",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/deps: platform in Beta ('APIs may change without notice'); consider tracking rootflo/flo-ai instead"
     },
     {
       "repository": "coco",

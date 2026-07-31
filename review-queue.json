@@ -7,6 +7,7 @@
   "processed_order": "by-stars-desc",
   "processed_count": 39,
   "outcome": { "kept": 22, "rejected": 17 },
+  "outcome_after_deep_verify": { "kept": 18, "rejected": 21, "note": "deep-verified 5 borderline KEEPs; flipped pilotfish, stash, comfyui_LLM_party, wavefront to REJECT; pipeshub-ai confirmed REJECT" },
   "count": 0,
   "queue": []
 }
