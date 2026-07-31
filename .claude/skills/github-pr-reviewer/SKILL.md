@@ -1,6 +1,5 @@
 ---
 name: github-pr-reviewer
-version: 1.0.0
 description: >-
   Reviews a GitHub pull request before merge and produces a structured review
   (summary + prioritized action items). Use this whenever the user shares a PR
@@ -10,10 +9,6 @@ description: >-
   the diff: it enforces a consistent risk-first process and a predictable output
   format the user can act on. Not for authoring new code, opening PRs, or
   merging — only for reviewing changes already proposed in a PR.
-tags:
-  - github
-  - code-review
-  - engineering
 ---
 
 # GitHub PR Reviewer
@@ -39,9 +34,10 @@ You need two things. Get the first from the user; derive the second yourself.
 ## Tools
 
 Use the GitHub MCP tools (`mcp__github__*`) for everything remote — fetching the
-PR, its files, diffs, existing reviews, and CI status. Find the exact tool names
-with ToolSearch if they aren't already loaded (e.g. `pull_request_read`,
-`get_file_contents`, `get_pull_request_files`, `actions_list`/`get_job_logs`).
+PR, its files, diffs, existing reviews, and CI status. The exact tool names and
+call patterns live in `commands.md`; read it if you're unsure which tool or
+method to use.
+
 Read the PR body and linked issues first — they carry the intent you're
 reviewing *against*.
 
@@ -129,45 +125,7 @@ Omit a bucket if it's empty rather than writing "none". If there are zero
 blocking items, say so plainly in the verdict — a clean bill of health is a
 valid and valuable review outcome. Don't invent problems to look thorough.
 
-## Example
-
-A worked example on a small, additive PR (three new files, no code paths). Note
-how the verdict leads, findings are anchored to `file:line`, and severity is
-honest — the change is safe, so it lands on "Approve with nits" rather than a
-manufactured blocker.
-
-**Input:** `Review https://github.com/acme/profile-repo/pull/1 before merge.`
-(PR adds two JSON data files and one config file to a docs-only repo.)
-
-**Output:**
-
-```
-## Review Summary
-
-**Verdict:** Approve with nits
-**PR:** acme/profile-repo#1 — Add curated list + review queue
-**Scope:** Adds two JSON data files + one config to a docs-only repo. Additive
-only — no code paths, no migrations.
-
-Low-risk: files are new, JSON parses, nothing executable can fail at runtime.
-The real concerns are data-model consistency and a scope tension with the repo's
-CLAUDE.md. Safe to merge after the schema is normalized.
-
-## Action Items
-
-### 🟡 Suggestions (worth addressing, non-blocking)
-- `curated-agents.json:24` vs `:38` — Two record shapes in one array (some use
-  `review`, others `reviewed_in`); a consumer must handle both. Pick one schema.
-- `curated-agents.json:27` — KEEP entry with `"full_name": null` can't be
-  deduped or resolved. Fill it in or move it back to the queue.
-
-### 🟢 Nits (optional / style)
-- `review-queue.json:9` — Stale top-level `outcome` superseded by a later field;
-  rename to `outcome_initial` so readers don't grab the wrong number.
-```
-
-The lesson the example encodes: a review's value is a trustworthy verdict plus
-findings the author can act on in minutes — not length.
+For worked, end-to-end examples of this format in action, see `examples.md`.
 
 ## Handling hard cases
 
@@ -196,3 +154,17 @@ logic.
 By default, return the review in chat. Only post it to GitHub (as a PR comment
 or review) if the user asks you to — posting is outward-facing and shouldn't be
 assumed. If you do post, follow the repo's attribution conventions.
+
+## Related files
+
+This skill is a directory. SKILL.md (this file) is the source of truth for the
+workflow; the sibling files hold detail that would otherwise bloat it:
+
+- `examples.md` — worked, end-to-end reviews showing the output format on real
+  PRs. Read when you want a concrete pattern to match.
+- `commands.md` — the exact GitHub MCP tools and call patterns for fetching a
+  PR, its diff, files, and CI status. Read when you're unsure which tool to use.
+- `tests.md` — the test prompts and pass criteria for this skill. Read when
+  modifying the skill, to check you haven't regressed its behavior.
+- `metadata.json` — machine-readable manifest (name, version, inputs, steps,
+  outputs, tags) for tooling that indexes skills.
