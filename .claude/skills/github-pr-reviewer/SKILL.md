@@ -124,6 +124,46 @@ Omit a bucket if it's empty rather than writing "none". If there are zero
 blocking items, say so plainly in the verdict — a clean bill of health is a
 valid and valuable review outcome. Don't invent problems to look thorough.
 
+## Example
+
+A worked example on a small, additive PR (three new files, no code paths). Note
+how the verdict leads, findings are anchored to `file:line`, and severity is
+honest — the change is safe, so it lands on "Approve with nits" rather than a
+manufactured blocker.
+
+**Input:** `Review https://github.com/acme/profile-repo/pull/1 before merge.`
+(PR adds two JSON data files and one config file to a docs-only repo.)
+
+**Output:**
+
+```
+## Review Summary
+
+**Verdict:** Approve with nits
+**PR:** acme/profile-repo#1 — Add curated list + review queue
+**Scope:** Adds two JSON data files + one config to a docs-only repo. Additive
+only — no code paths, no migrations.
+
+Low-risk: files are new, JSON parses, nothing executable can fail at runtime.
+The real concerns are data-model consistency and a scope tension with the repo's
+CLAUDE.md. Safe to merge after the schema is normalized.
+
+## Action Items
+
+### 🟡 Suggestions (worth addressing, non-blocking)
+- `curated-agents.json:24` vs `:38` — Two record shapes in one array (some use
+  `review`, others `reviewed_in`); a consumer must handle both. Pick one schema.
+- `curated-agents.json:27` — KEEP entry with `"full_name": null` can't be
+  deduped or resolved. Fill it in or move it back to the queue.
+
+### 🟢 Nits (optional / style)
+- `review-queue.json:9` — Stale top-level `outcome` superseded by a later field;
+  rename to `outcome_initial` so readers don't grab the wrong number.
+```
+
+The lesson the example encodes: a review's value is a trustworthy verdict plus
+findings the author can act on in minutes — not length.
+
 ## Handling hard cases
 
 **Missing project context.** If you can't find conventions in the repo, don't
