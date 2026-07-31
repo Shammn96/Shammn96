@@ -1,0 +1,83 @@
+# Publish a skill package: create a branch, commit the packaged skill, open a PR,
+# and (optionally) request a reviewer.
+#
+# Caveats worth knowing before relying on this:
+#   * workflow_dispatch only appears in the Actions UI once this file exists on
+#     the repository's DEFAULT branch — merge it there before you can run it.
+#   * "Assign Reviewer" cannot request review from the PR's own author. In a
+#     single-owner repo there is no valid reviewer, so the `reviewer` input is
+#     optional and skipped (with a warning) when empty or not a collaborator.
+#   * It commits the built .skill archive under dist/. Committing a binary zip is
+#     unusual for a docs/profile repo; if you'd rather not, switch the package
+#     step to `actions/upload-artifact` instead of committing.
+
+name: Publish Skill Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: "Skill directory name under .claude/skills/"
+        required: true
+        default: "github-pr-reviewer"
+      reviewer:
+        description: "GitHub username to request review from (must NOT be the PR author)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package skill
+        id: package
+        run: |
+          set -euo pipefail
+          SKILL="${{ github.event.inputs.skill }}"
+          SRC=".claude/skills/${SKILL}"
+          if [ ! -f "${SRC}/SKILL.md" ]; then
+            echo "::error::No SKILL.md found in ${SRC}"
+            exit 1
+          fi
+          mkdir -p dist
+          ( cd .claude/skills && zip -r "../../dist/${SKILL}.skill" "${SKILL}" )
+          echo "package=dist/${SKILL}.skill" >> "$GITHUB_OUTPUT"
+
+      - name: Create branch, commit package, open PR, assign reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SKILL="${{ github.event.inputs.skill }}"
+          REVIEWER="${{ github.event.inputs.reviewer }}"
+          BASE="${GITHUB_REF_NAME}"
+          BRANCH="publish/${SKILL}-${GITHUB_RUN_ID}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -f "dist/${SKILL}.skill"
+          git commit -m "Package ${SKILL} skill"
+          git push -u origin "$BRANCH"
+
+          PR_URL="$(gh pr create \
+            --base "$BASE" --head "$BRANCH" \
+            --title "Publish ${SKILL} skill package" \
+            --body "Automated build of the \`${SKILL}\` skill package from \`${BASE}\`.")"
+          echo "Opened $PR_URL"
+
+          if [ -n "$REVIEWER" ]; then
+            if gh pr edit "$PR_URL" --add-reviewer "$REVIEWER"; then
+              echo "Requested review from $REVIEWER"
+            else
+              echo "::warning::Could not add reviewer '$REVIEWER' (self-review is not allowed, or they are not a collaborator)."
+            fi
+          else
+            echo "::notice::No reviewer supplied; skipping reviewer assignment."
+          fi
