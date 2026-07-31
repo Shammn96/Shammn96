@@ -1,5 +1,6 @@
 ---
 name: github-pr-reviewer
+version: 1.0.0
 description: >-
   Reviews a GitHub pull request before merge and produces a structured review
   (summary + prioritized action items). Use this whenever the user shares a PR
@@ -9,6 +10,10 @@ description: >-
   the diff: it enforces a consistent risk-first process and a predictable output
   format the user can act on. Not for authoring new code, opening PRs, or
   merging — only for reviewing changes already proposed in a PR.
+tags:
+  - github
+  - code-review
+  - engineering
 ---
 
 # GitHub PR Reviewer
