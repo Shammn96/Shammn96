@@ -2,6 +2,17 @@
   "description": "Curated review decisions for AI agent / MCP / multi-agent repositories.",
   "generated_from": "GitHub search: agent framework / langgraph / mcp / multi-agent (stars:>100, language:Python, archived:false)",
   "criteria": "KEEP = reusable agent framework / orchestration / MCP or agent infrastructure. REJECT = domain-specific application, learning resource, or thin/hype entry.",
+  "review_protocol": {
+    "description": "Escalating inspection order for verifying a repo. Stop early if signal is decisive; go deeper when a call is borderline.",
+    "order": [
+      { "step": 1, "source": "README", "look_for": "stated purpose — framework/library vs. application; scope; maturity claims" },
+      { "step": 2, "source": "docs/", "look_for": "API surface and extension points (a reusable framework documents how to build on it)" },
+      { "step": 3, "source": "examples/", "look_for": "whether usage is 'import and build your own agent' (framework) vs. 'run this app' (application)" },
+      { "step": 4, "source": "package.json", "look_for": "JS/TS packaging; whether it is published/importable; declared entry points" },
+      { "step": 5, "source": "requirements.txt", "look_for": "Python deps — heavy app stack (web UI, DB, brokers) signals application; lean lib deps signal framework" },
+      { "step": 6, "source": "source code", "look_for": "final confirmation — public API, abstractions, and whether it is meant to be depended on" }
+    ]
+  },
   "last_updated": "2026-07-31",
   "decisions": [
     {
