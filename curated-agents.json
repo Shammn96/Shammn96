@@ -11,6 +11,15 @@
       "decision": "KEEP",
       "reason": "Contains reusable agent workflows",
       "review": "consistent-with-prior; verify category (list vs. implementation); attach full_name"
+    },
+    {
+      "repository": "css-animation-library",
+      "full_name": null,
+      "category": "CSS",
+      "language": "TypeScript",
+      "decision": "REJECT",
+      "reason": "Outside AI workflow scope",
+      "review": "agreed; non-Python, non-agent — out of scope for this list"
     }
   ]
 }
