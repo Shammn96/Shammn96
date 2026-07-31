@@ -1,0 +1,16 @@
+{
+  "description": "Curated review decisions for AI agent / MCP / multi-agent repositories.",
+  "generated_from": "GitHub search: agent framework / langgraph / mcp / multi-agent (stars:>100, language:Python, archived:false)",
+  "last_updated": "2026-07-31",
+  "decisions": [
+    {
+      "repository": "awesome-mcp-server",
+      "full_name": null,
+      "category": "AI Agent",
+      "language": "Python",
+      "decision": "KEEP",
+      "reason": "Contains reusable agent workflows",
+      "review": "consistent-with-prior; verify category (list vs. implementation); attach full_name"
+    }
+  ]
+}
