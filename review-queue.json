@@ -1,0 +1,25 @@
+{
+  "description": "Review queue of AI agent / MCP / multi-agent repositories pending KEEP/REJECT decisions.",
+  "generated_from": "GitHub search: (agent framework | langgraph | mcp | multi-agent), stars:>100, pushed:>2026-06-01, language:Python, archived:false, sort:updated-desc",
+  "generated_at": "2026-07-31",
+  "note": "GitHub repo search does not support a parenthesized OR of quoted phrases; terms were queried separately and merged/deduplicated.",
+  "processed_at": "2026-07-31",
+  "processed_order": "by-stars-desc",
+  "processed_count": 39,
+  "outcome_initial_batch": { "kept": 22, "rejected": 17 },
+  "outcome_after_deep_verify": { "kept": 11, "rejected": 28, "verified_count": 16, "note": "deep-verified 16 KEEPs; flipped 11 to REJECT (pilotfish, stash, comfyui_LLM_party, wavefront, bernstein, pandaprobe, openlegion, AssemblyZero, NagaAgent, nanobot, omnigent); confirmed 4 KEEP (Micro-Agent, dimos, PraisonAI, heurist-agent-framework); pipeshub-ai confirmed REJECT" },
+  "reopened_note": "awesome-mcp-server returned from curated (was a manual, unverified KEEP) because its full_name could not be resolved to a real Python repo.",
+  "count": 1,
+  "queue": [
+    {
+      "repository": "awesome-mcp-server",
+      "full_name": null,
+      "stars": 842,
+      "language": "Python",
+      "last_updated": "2026-07-09T14:32:00Z",
+      "status": "QUEUED",
+      "blocked_reason": "unresolved full_name — no matching Python repo found on GitHub (all 'awesome-mcp-server(s)' hits are curated Markdown lists); needs owner/repo before it can be verified",
+      "prior_decision": "KEEP (manual, unverified)"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "github-pr-reviewer",
+  "version": "1.0.0",
+  "description": "Review GitHub pull requests before merge and generate actionable feedback.",
+  "source_of_truth": "SKILL.md",
+  "consumed_by": "external skill-catalog / indexing tooling only — NOT read by the Claude skill loader, which uses SKILL.md frontmatter. Safe to delete if you don't index skills.",
+  "inputs": [
+    { "name": "github_pull_request", "required": true, "description": "PR URL or owner/repo#number" },
+    { "name": "repository_context", "required": false, "description": "Repo conventions/standards; auto-derived from the repo, not asked of the user" }
+  ],
+  "steps": [
+    "Establish intent and scope",
+    "Read changed files",
+    "Identify risky modifications",
+    "Check coding standards",
+    "Generate review comments"
+  ],
+  "outputs": [
+    { "name": "review_summary", "description": "Verdict + scope + 2-4 sentence assessment" },
+    { "name": "action_items", "description": "Prioritized blocking / suggestions / nits, each anchored to file:line" }
+  ],
+  "tags": ["github", "code-review", "engineering"]
+}
