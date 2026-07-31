@@ -1,6 +1,7 @@
 {
   "description": "Curated review decisions for AI agent / MCP / multi-agent repositories.",
   "generated_from": "GitHub search: agent framework / langgraph / mcp / multi-agent (stars:>100, language:Python, archived:false)",
+  "criteria": "KEEP = reusable agent framework / orchestration / MCP or agent infrastructure. REJECT = domain-specific application, learning resource, or thin/hype entry.",
   "last_updated": "2026-07-31",
   "decisions": [
     {
@@ -20,6 +21,398 @@
       "decision": "REJECT",
       "reason": "Outside AI workflow scope",
       "review": "agreed; non-Python, non-agent — out of scope for this list"
+    },
+    {
+      "repository": "langchain",
+      "full_name": "langchain-ai/langchain",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 143083,
+      "decision": "KEEP",
+      "reason": "Core agent-engineering framework; ecosystem default",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "deer-flow",
+      "full_name": "bytedance/deer-flow",
+      "category": "Agent Harness",
+      "language": "Python",
+      "stars": 78350,
+      "decision": "KEEP",
+      "reason": "Long-horizon SuperAgent harness from a credible org",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "nanobot",
+      "full_name": "HKUDS/nanobot",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 46470,
+      "decision": "KEEP",
+      "reason": "Self-hosted agent framework with MCP + multi-agent workflows",
+      "reviewed_in": "batch-by-stars",
+      "flag": "rapid star growth for a young repo — vet commit/issue depth before depending on it"
+    },
+    {
+      "repository": "langgraph",
+      "full_name": "langchain-ai/langgraph",
+      "category": "Orchestration",
+      "language": "Python",
+      "stars": 38569,
+      "decision": "KEEP",
+      "reason": "Core stateful multi-step agent orchestration framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "Vibe-Trading",
+      "full_name": "HKUDS/Vibe-Trading",
+      "category": "Application",
+      "language": "Python",
+      "stars": 28896,
+      "decision": "REJECT",
+      "reason": "Domain application (trading), not a reusable framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "openai-agents-python",
+      "full_name": "openai/openai-agents-python",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 28316,
+      "decision": "KEEP",
+      "reason": "Lightweight multi-agent workflow framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "ai-agent-book",
+      "full_name": "bojieli/ai-agent-book",
+      "category": "Learning Resource",
+      "language": "Python",
+      "stars": 28283,
+      "decision": "REJECT",
+      "reason": "Book with per-chapter code, not a framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "deepagents",
+      "full_name": "langchain-ai/deepagents",
+      "category": "Agent Harness",
+      "language": "Python",
+      "stars": 27157,
+      "decision": "KEEP",
+      "reason": "Batteries-included agent harness",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "SurfSense",
+      "full_name": "MODSetter/SurfSense",
+      "category": "Application",
+      "language": "Python",
+      "stars": 15660,
+      "decision": "REJECT",
+      "reason": "End-user application (NotebookLM alternative), not a framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "QuantDinger",
+      "full_name": "OpenByteInc/QuantDinger",
+      "category": "Application",
+      "language": "Python",
+      "stars": 10142,
+      "decision": "REJECT",
+      "reason": "Domain application (quant trading platform)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "PraisonAI",
+      "full_name": "MervinPraison/PraisonAI",
+      "category": "Multi-Agent Framework",
+      "language": "Python",
+      "stars": 8530,
+      "decision": "KEEP",
+      "reason": "Multi-agent framework with memory/RAG; marketing-heavy but is a framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "omnigent",
+      "full_name": "omnigent-ai/omnigent",
+      "category": "Agent Framework / Meta-Harness",
+      "language": "Python",
+      "stars": 7963,
+      "decision": "KEEP",
+      "reason": "Agent framework + meta-harness across Claude Code/Codex/Cursor",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "swarms",
+      "full_name": "kyegomez/swarms",
+      "category": "Multi-Agent Orchestration",
+      "language": "Python",
+      "stars": 7010,
+      "decision": "KEEP",
+      "reason": "Enterprise multi-agent orchestration framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "Decepticon",
+      "full_name": "PurpleAILAB/Decepticon",
+      "category": "Application",
+      "language": "Python",
+      "stars": 4947,
+      "decision": "REJECT",
+      "reason": "Domain application (red-team hacking agent), not a general framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "PPTAgent",
+      "full_name": "icip-cas/PPTAgent",
+      "category": "Application",
+      "language": "Python",
+      "stars": 4872,
+      "decision": "REJECT",
+      "reason": "Domain application (slide generation)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "dimos",
+      "full_name": "dimensionalOS/dimos",
+      "category": "Agentic OS (Robotics)",
+      "language": "Python",
+      "stars": 3818,
+      "decision": "KEEP",
+      "reason": "Framework for building multi-agent systems on physical hardware",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "pipeshub-ai",
+      "full_name": "pipeshub-ai/pipeshub-ai",
+      "category": "Application",
+      "language": "Python",
+      "stars": 3139,
+      "decision": "REJECT",
+      "reason": "Platform/application (enterprise search + context layer), not a framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "TradingAgents-astock",
+      "full_name": "simonlin1212/TradingAgents-astock",
+      "category": "Application",
+      "language": "Python",
+      "stars": 2683,
+      "decision": "REJECT",
+      "reason": "Domain application (A-share trading research)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "Vibe-Skills",
+      "full_name": "foryourhealth111-pixel/Vibe-Skills",
+      "category": "Add-on",
+      "language": "Python",
+      "stars": 2542,
+      "decision": "REJECT",
+      "reason": "Skills-router add-on; low quality/hype signal",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "comfyui_LLM_party",
+      "full_name": "heshengtao/comfyui_LLM_party",
+      "category": "Agent Framework (ComfyUI)",
+      "language": "Python",
+      "stars": 2319,
+      "decision": "KEEP",
+      "reason": "LLM agent framework with MCP; niche (ComfyUI-bound)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "NagaAgent",
+      "full_name": "RTGS2017/NagaAgent",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 1540,
+      "decision": "KEEP",
+      "reason": "Agent framework for personal assistants; multi-agent + MCP + tool integration",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "any-agent",
+      "full_name": "mozilla-ai/any-agent",
+      "category": "Meta / Evaluation",
+      "language": "Python",
+      "stars": 1190,
+      "decision": "KEEP",
+      "reason": "Single interface to use/evaluate multiple agent frameworks",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "agentic-soc-platform",
+      "full_name": "FunnyWolf/agentic-soc-platform",
+      "category": "Application",
+      "language": "Python",
+      "stars": 975,
+      "decision": "REJECT",
+      "reason": "Domain application (security operations platform)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "heurist-agent-framework",
+      "full_name": "heurist-network/heurist-agent-framework",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 820,
+      "decision": "KEEP",
+      "reason": "Multi-interface agent framework with reasoning, memory, MCP",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "pentest-agents",
+      "full_name": "H-mmer/pentest-agents",
+      "category": "Application",
+      "language": "Python",
+      "stars": 782,
+      "decision": "REJECT",
+      "reason": "Domain application (bug-bounty agents)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "bernstein",
+      "full_name": "sipyourdrink-ltd/bernstein",
+      "category": "Orchestration",
+      "language": "Python",
+      "stars": 756,
+      "decision": "KEEP",
+      "reason": "Deterministic orchestrator for CLI coding agents",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "pandaprobe",
+      "full_name": "chirpz-ai/pandaprobe",
+      "category": "Observability / Eval",
+      "language": "Python",
+      "stars": 716,
+      "decision": "KEEP",
+      "reason": "Agent observability/eval infrastructure (traces, evals, metrics)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "pilotfish",
+      "full_name": "Nanako0129/pilotfish",
+      "category": "Orchestration",
+      "language": "Python",
+      "stars": 548,
+      "decision": "KEEP",
+      "reason": "Multi-model orchestration layer for Claude Code; thin but in-scope",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "sutando",
+      "full_name": "sonichi/sutando",
+      "category": "Application",
+      "language": "Python",
+      "stars": 358,
+      "decision": "REJECT",
+      "reason": "Personal AI project, not a reusable framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "stash",
+      "full_name": "Fergana-Labs/stash",
+      "category": "Agent Memory / Infra",
+      "language": "Python",
+      "stars": 286,
+      "decision": "KEEP",
+      "reason": "Shared-memory infrastructure for coding agents",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "home-generative-agent",
+      "full_name": "goruck/home-generative-agent",
+      "category": "Application",
+      "language": "Python",
+      "stars": 278,
+      "decision": "REJECT",
+      "reason": "Domain application (Home Assistant automation)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "wavefront",
+      "full_name": "rootflo/wavefront",
+      "category": "AI Middleware",
+      "language": "Python",
+      "stars": 200,
+      "decision": "KEEP",
+      "reason": "Agent middleware/framework with MCP and observability",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "coco",
+      "full_name": "coco-research/coco",
+      "category": "Add-on",
+      "language": "Python",
+      "stars": 197,
+      "decision": "REJECT",
+      "reason": "Hype-y marketing, unverifiable claims; low quality signal",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "jobsmith",
+      "full_name": "kevin333353/jobsmith",
+      "category": "Application",
+      "language": "Python",
+      "stars": 137,
+      "decision": "REJECT",
+      "reason": "Domain application (job-search co-pilot)",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "codex-claude-code-config",
+      "full_name": "AnastasiyaW/codex-claude-code-config",
+      "category": "Config",
+      "language": "Python",
+      "stars": 137,
+      "decision": "REJECT",
+      "reason": "Config/dotfiles system, not a framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "QozeCode",
+      "full_name": "KylinShinlyLin/QozeCode",
+      "category": "Application",
+      "language": "Python",
+      "stars": 116,
+      "decision": "REJECT",
+      "reason": "CLI agent application built on LangGraph, not a framework",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "openlegion",
+      "full_name": "openlegion-ai/openlegion",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 113,
+      "decision": "KEEP",
+      "reason": "Autonomous agent framework/platform with MCP + multi-agent",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "Micro-Agent",
+      "full_name": "fdueblab/Micro-Agent",
+      "category": "Agent Framework",
+      "language": "Python",
+      "stars": 109,
+      "decision": "KEEP",
+      "reason": "Lightweight agent framework with MCP + RAG",
+      "reviewed_in": "batch-by-stars"
+    },
+    {
+      "repository": "AssemblyZero",
+      "full_name": "martymcenroe/AssemblyZero",
+      "category": "Multi-Agent Orchestration",
+      "language": "Python",
+      "stars": 107,
+      "decision": "KEEP",
+      "reason": "Parameterized multi-agent orchestration framework (Claude Code/Gemini)",
+      "reviewed_in": "batch-by-stars",
+      "flag": "high open-issue count relative to stars"
     }
   ]
 }
