@@ -33,6 +33,17 @@ If the PR reference is missing, ask for it — do not guess.
 All calls take `owner`, `repo`, `pullNumber`. For large PRs, page `get_files`
 with `perPage`/`page` rather than pulling everything at once.
 
+### `gh` CLI fallback (when no GitHub MCP server is available)
+
+| Goal | command |
+|------|---------|
+| PR metadata (title, body, base, author) | `gh pr view <n> --repo owner/repo --json title,body,baseRefName,author` |
+| Full diff | `gh pr diff <n> --repo owner/repo` |
+| Changed files | `gh pr view <n> --repo owner/repo --json files` |
+| CI status / checks | `gh pr checks <n> --repo owner/repo` |
+| Existing reviews/comments | `gh pr view <n> --repo owner/repo --json reviews,comments` |
+| A file at the PR head | `gh api repos/owner/repo/contents/<path>?ref=<headRef>` |
+
 ## Reading repository context
 
 - `mcp__github__get_file_contents` — fetch `README`, `CONTRIBUTING`, `CLAUDE.md`,
@@ -48,7 +59,11 @@ Posting is outward-facing — do it only on explicit request.
 - Full review with line comments: `mcp__github__pull_request_review_write`
   (method `create` to open a pending review) → `add_comment_to_pending_review`
   for each line note → `pull_request_review_write` (method `submit_pending`).
+- `gh` fallback: `gh pr comment <n> --repo owner/repo --body "..."` for a top-level
+  comment, or `gh pr review <n> --repo owner/repo --comment --body "..."` for a review.
 - Always end a posted comment/review with the repo's required attribution footer.
+- If neither MCP write tools nor `gh` are available (or you lack write access),
+  return the full review in chat and say it couldn't be posted — never drop it.
 
 ## Scope note
 

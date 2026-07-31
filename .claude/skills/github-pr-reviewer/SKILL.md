@@ -33,10 +33,11 @@ You need two things. Get the first from the user; derive the second yourself.
 
 ## Tools
 
-Use the GitHub MCP tools (`mcp__github__*`) for everything remote — fetching the
-PR, its files, diffs, existing reviews, and CI status. The exact tool names and
-call patterns live in `commands.md`; read it if you're unsure which tool or
-method to use.
+Requires a GitHub MCP server (`mcp__github__*`) for everything remote — fetching
+the PR, its files, diffs, existing reviews, and CI status. **If no GitHub MCP
+server is available, fall back to the `gh` CLI** (`gh pr view`, `gh pr diff`,
+etc.). The exact tool names, MCP call patterns, and `gh` equivalents live in
+`commands.md`; read it if you're unsure which tool or method to use.
 
 Read the PR body and linked issues first — they carry the intent you're
 reviewing *against*.
@@ -153,7 +154,11 @@ logic.
 
 By default, return the review in chat. Only post it to GitHub (as a PR comment
 or review) if the user asks you to — posting is outward-facing and shouldn't be
-assumed. If you do post, follow the repo's attribution conventions.
+assumed. If you do post, follow the repo's attribution conventions. If posting
+tools aren't available (no write access, or `pull_request_review_write` isn't
+present), don't fail silently — return the full review in chat and tell the user
+it couldn't be posted. This review is advisory and does not replace the repo's
+CI or required checks.
 
 ## Related files
 
