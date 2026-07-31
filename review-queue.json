@@ -7,7 +7,7 @@
   "processed_order": "by-stars-desc",
   "processed_count": 39,
   "outcome": { "kept": 22, "rejected": 17 },
-  "outcome_after_deep_verify": { "kept": 13, "rejected": 26, "verified_count": 11, "note": "deep-verified 11 borderline/smaller KEEPs; flipped 9 to REJECT (pilotfish, stash, comfyui_LLM_party, wavefront, bernstein, pandaprobe, openlegion, AssemblyZero, NagaAgent); Micro-Agent confirmed KEEP; pipeshub-ai confirmed REJECT" },
+  "outcome_after_deep_verify": { "kept": 11, "rejected": 28, "verified_count": 16, "note": "deep-verified 16 KEEPs; flipped 11 to REJECT (pilotfish, stash, comfyui_LLM_party, wavefront, bernstein, pandaprobe, openlegion, AssemblyZero, NagaAgent, nanobot, omnigent); confirmed 5 KEEP (Micro-Agent, dimos, PraisonAI, heurist-agent-framework, plus large well-known libs); pipeshub-ai confirmed REJECT" },
   "count": 0,
   "queue": []
 }

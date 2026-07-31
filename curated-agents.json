@@ -56,13 +56,15 @@
     {
       "repository": "nanobot",
       "full_name": "HKUDS/nanobot",
-      "category": "Agent Framework",
+      "category": "Application",
       "language": "Python",
       "stars": 46470,
-      "decision": "KEEP",
-      "reason": "Self-hosted agent framework with MCP + multi-agent workflows",
+      "decision": "REJECT",
+      "reason": "App-first self-hosted personal agent (run via WebUI/gateway/chat bots); PyPI + Python SDK exist but are secondary, no import-to-build quickstart",
       "reviewed_in": "batch-by-stars",
-      "flag": "rapid star growth for a young repo — vet commit/issue depth before depending on it"
+      "flag": "rapid star growth for a young repo",
+      "verified": true,
+      "verification": "deep-verify via README/install model: setup wizard targets non-developers; 'users run it, they don't build on it'"
     },
     {
       "repository": "langgraph",
@@ -142,17 +144,21 @@
       "stars": 8530,
       "decision": "KEEP",
       "reason": "Multi-agent framework with memory/RAG; marketing-heavy but is a framework",
-      "reviewed_in": "batch-by-stars"
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify confirmed: pip install praisonaiagents, 'from praisonaiagents import Agent'; modular SDK (core/CLI/JS) — importable framework"
     },
     {
       "repository": "omnigent",
       "full_name": "omnigent-ai/omnigent",
-      "category": "Agent Framework / Meta-Harness",
+      "category": "Platform / Meta-Harness",
       "language": "Python",
       "stars": 7963,
-      "decision": "KEEP",
-      "reason": "Agent framework + meta-harness across Claude Code/Codex/Cursor",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Deployable meta-harness you run (bootstrap script + omnigent CLI + web UI + desktop app); pip package is a standalone app, not an importable library",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: manages other agents as sub-components; not meant to be embedded downstream"
     },
     {
       "repository": "swarms",
@@ -192,7 +198,9 @@
       "stars": 3818,
       "decision": "KEEP",
       "reason": "Framework for building multi-agent systems on physical hardware",
-      "reviewed_in": "batch-by-stars"
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify confirmed: uv pip install, 'from dimos.core.*' imports, composable/remappable blueprints — importable framework (Pre-Release Beta)"
     },
     {
       "repository": "pipeshub-ai",
@@ -278,7 +286,9 @@
       "stars": 820,
       "decision": "KEEP",
       "reason": "Multi-interface agent framework with reasoning, memory, MCP",
-      "reviewed_in": "batch-by-stars"
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify confirmed: BaseAgent/CoreAgent ABCs, heurist-core standalone package; main*.py are reference impls, not the delivery — importable framework"
     },
     {
       "repository": "pentest-agents",
