@@ -241,12 +241,14 @@
     {
       "repository": "NagaAgent",
       "full_name": "RTGS2017/NagaAgent",
-      "category": "Agent Framework",
+      "category": "Application",
       "language": "Python",
       "stars": 1540,
-      "decision": "KEEP",
-      "reason": "Agent framework for personal assistants; multi-agent + MCP + tool integration",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Consumer desktop AI assistant (Electron + Live2D avatar, voice, community); run-the-app, not an importable framework",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: Electron/Vue desktop product with installers + dual license; end-user features, no developer API"
     },
     {
       "repository": "any-agent",
@@ -291,22 +293,26 @@
     {
       "repository": "bernstein",
       "full_name": "sipyourdrink-ltd/bernstein",
-      "category": "Orchestration",
+      "category": "CLI Tool",
       "language": "Python",
       "stars": 756,
-      "decision": "KEEP",
-      "reason": "Deterministic orchestrator for CLI coding agents",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "CLI orchestrator you run (pipx install + bernstein commands); consumes other agents, not an importable library",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: operator-facing CLI + TUI/web UI; no downstream import surface"
     },
     {
       "repository": "pandaprobe",
       "full_name": "chirpz-ai/pandaprobe",
-      "category": "Observability / Eval",
+      "category": "Application",
       "language": "Python",
       "stars": 716,
-      "decision": "KEEP",
-      "reason": "Agent observability/eval infrastructure (traces, evals, metrics)",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Deployable observability platform (Docker: FastAPI/Celery/PostgreSQL/Redis + Next.js dashboard); you connect to it, not import it",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify: legit agent-eval infra but a self-hosted service (PyPI client is instrumentation only), not a framework"
     },
     {
       "repository": "pilotfish",
@@ -407,12 +413,14 @@
     {
       "repository": "openlegion",
       "full_name": "openlegion-ai/openlegion",
-      "category": "Agent Framework",
+      "category": "Platform",
       "language": "Python",
       "stars": 113,
-      "decision": "KEEP",
-      "reason": "Autonomous agent framework/platform with MCP + multi-agent",
-      "reviewed_in": "batch-by-stars"
+      "decision": "REJECT",
+      "reason": "Self-hosted agent runtime/platform (install.sh + Docker containers + web dashboard); no pip-install-as-library path",
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: mesh host + per-agent Docker + dashboard; positioned as an OpenClaw alternative, not a dependency"
     },
     {
       "repository": "Micro-Agent",
@@ -422,18 +430,22 @@
       "stars": 109,
       "decision": "KEEP",
       "reason": "Lightweight agent framework with MCP + RAG",
-      "reviewed_in": "batch-by-stars"
+      "reviewed_in": "batch-by-stars",
+      "verified": true,
+      "verification": "deep-verify confirmed: pip install -e, abstract base classes (Tool/MemoryProvider/Retriever/Skill), <3K lines, documented extension points — importable framework"
     },
     {
       "repository": "AssemblyZero",
       "full_name": "martymcenroe/AssemblyZero",
-      "category": "Multi-Agent Orchestration",
+      "category": "Application",
       "language": "Python",
       "stars": 107,
-      "decision": "KEEP",
-      "reason": "Parameterized multi-agent orchestration framework (Claude Code/Gemini)",
+      "decision": "REJECT",
+      "reason": "CLI application you run (poetry install + generate configs + run orchestration); built on LangChain/LangGraph but not exposed as an importable API",
       "reviewed_in": "batch-by-stars",
-      "flag": "high open-issue count relative to stars"
+      "flag": "high open-issue count relative to stars",
+      "verified": true,
+      "verification": "deep-verify via README/install model: config generator + orchestration runner, self-contained app"
     }
   ]
 }
